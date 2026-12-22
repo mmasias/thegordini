@@ -95,11 +95,14 @@ for (const p of PISTAS) if (p.tipo === 'Concierto') {
   const c = conc.get(p.fecha); c.pistas++; c.seg += p.segundos;
 }
 const conciertos = [...conc.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1).map((c) => ({...c, minutos: Math.round(c.seg / 60)}));
+// Para contar: variantes del mismo tema (erratas, invitados) cuentan como uno; los nombres de archivo no cambian.
+const ALIAS = {'Santa Lucia': 'Santa Lucía', 'You can leave you hat on': 'You can leave your hat on', 'La Bamba': 'La bamba', 'Guardalo': 'Guárdalo', 'Ritmo del garaje': 'El ritmo del garage', 'Happy birthday': 'Happy birthday to you', 'Eye of Sky (fragmento...)': 'Eye in the sky'};
+const canon = (s) => { s = s.replace(/ - con Gurruchaga$/, '').replace(/ \(feat [^)]*\)$/, ''); return ALIAS[s] || s; };
 const porC = new Map();
 for (const p of PISTAS) if (p.tipo === 'Concierto') {
   const t = p.titulo.replace(/ - DUDOSO$/, '');
   if (/^(Intro|Solo de batería|Tema \d+ - NO_IDENTIFICADO)$/.test(t)) continue;
-  const ts = /^Queen medley/.test(t) ? ['Queen medley'] : t.split(' & ').map((s) => s.trim());
+  const ts = /^Queen medley/.test(t) ? ['Queen medley'] : t.split(' & ').map((s) => canon(s.trim()));
   if (!porC.has(p.fecha)) porC.set(p.fecha, new Set());
   ts.forEach((x) => porC.get(p.fecha).add(x));
 }
