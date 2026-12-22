@@ -61,7 +61,7 @@
 <body>
 <div class="wrap">
   <h1>The Gordini en directo, 2017-2022</h1>
-  <p class="lead">Entre 2017 y 2022 quedaron grabados <b id="f-conc"></b> conciertos y <b id="f-ens"></b>, <b id="f-horas"></b> horas de directo. El tema que más se repite es <b id="f-top"></b>, que suena en <b id="f-topn"></b> de ellos.</p>
+  <p class="lead">Entre 2017 y 2022 quedaron grabados <b id="f-conc"></b> conciertos y <b id="f-ens"></b>, <b id="f-horas"></b> horas de directo.</p>
   <div class="tiles">
     <div class="card"><p class="tl">Conciertos grabados</p><p class="tn" id="k-conc"></p><p class="tl" id="k-ens" style="margin:4px 0 0"></p></div>
     <div class="card"><p class="tl">Horas de directo</p><p class="tn" id="k-horas"></p></div>
@@ -69,15 +69,15 @@
     <div class="card"><p class="tl">Pistas troceadas</p><p class="tn" id="k-pistas"></p></div>
   </div>
   <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las cuatro grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
-  <div class="grid">
-    <div class="card"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
-    <div class="card"><h2>Los 20 temas más tocados</h2><p class="sub">En cuántos conciertos suena cada tema. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
-  </div>
   <div class="card"><h2>Todos los conciertos y ensayos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
     <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th><th>En YouTube</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
   <div class="card" id="repertorio" style="margin-top:12px"><h2>Repertorio</h2>
     <div class="rep-head"><img id="portada" class="portada" alt="" hidden><div class="rep-side"><select id="sel" aria-label="Concierto"></select><a id="yt" class="yt" target="_blank" rel="noopener" hidden>Escuchar en YouTube</a><a id="ytv" class="yt" target="_blank" rel="noopener" hidden>Ver en YouTube</a></div></div>
     <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div></div>
+  <div class="grid" style="margin-top:12px">
+    <div class="card"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
+    <div class="card"><h2>Los 20 temas más tocados</h2><p class="sub">En cuántos conciertos suena cada tema. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
+  </div>
   <p class="foot">Solo aparecen los conciertos con grabación. Las cifras, los gráficos y los temas más tocados cuentan solo los conciertos; el ensayo del 2 de junio de 2018 aparece en la lista y en el repertorio. Datos de las grabaciones del NAS, diciembre de 2026.</p>
 </div>
 <script>
@@ -114,7 +114,7 @@ const set = (id, v) => document.getElementById(id).textContent = v;
 const ensayos = [...new Map(PISTAS.filter((p) => p.tipo === 'Ensayo').map((p) => [p.fecha, p])).values()];
 const ensTxt = ensayos.length === 1 ? 'un ensayo' : ensayos.length + ' ensayos';
 set('f-ens', ensTxt); set('k-ens', '+ ' + ensTxt);
-set('f-conc', conciertos.length); set('f-horas', horas); set('f-top', masTocados[0].tema); set('f-topn', masTocados[0].n);
+set('f-conc', conciertos.length); set('f-horas', horas);
 set('k-conc', conciertos.length); set('k-horas', horas); set('k-temas', masTocados.length); set('k-pistas', fmt(pistas));
 
 function tooltip(box) {
