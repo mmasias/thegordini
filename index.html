@@ -75,7 +75,7 @@
     <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div></div>
   <div class="grid" style="margin-top:12px">
     <div class="card" style="grid-column:1 / -1"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
-    <div class="card" style="grid-column:1 / -1"><h2>Todos los temas</h2><p class="sub">En cuántos conciertos suena cada tema, de más a menos tocado. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
+    <div class="card" style="grid-column:1 / -1"><h2>Todos los temas</h2><p class="sub">En cuántos conciertos suena cada tema, de más a menos tocado. Los encadenados cuentan para cada canción, salvo el Queen medley y el bloque Cadillac solitario & So lonely (a veces con With or without you), que cuentan como un tema.</p><div class="chart" id="c-top"></div></div>
   </div>
   <p class="foot">Solo aparecen los conciertos con grabación. Las cifras, los gráficos y los temas más tocados cuentan solo los conciertos. Datos de las grabaciones del NAS, diciembre de 2026.</p>
 </div>
@@ -102,7 +102,7 @@ const porC = new Map();
 for (const p of PISTAS) if (p.tipo === 'Concierto') {
   const t = p.titulo.replace(/ - DUDOSO$/, '');
   if (/^(Intro|Solo de batería|Tema \d+ - NO_IDENTIFICADO)$/.test(t)) continue;
-  const ts = /^Queen medley/.test(t) ? ['Queen medley'] : t.split(' & ').map((s) => canon(s.trim()));
+  const ts = /^Queen medley/.test(t) ? ['Queen medley'] : /^Cadillac solitario/.test(t) ? ['Cadillac solitario & So lonely'] : t.split(' & ').map((s) => canon(s.trim()));
   if (!porC.has(p.fecha)) porC.set(p.fecha, new Set());
   ts.forEach((x) => porC.get(p.fecha).add(x));
 }
