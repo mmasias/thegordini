@@ -54,6 +54,7 @@
   .best-item:hover, .best-item:focus-visible { background:var(--hover); outline:none; }
   .best-item img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; display:block; margin-bottom:8px; }
   .best-item b { display:block; font-size:1.02rem; }
+  .best-item b i { display:block; font-style:normal; font-weight:500; font-size:.9rem; }
   .best-item span { color:var(--muted); font-size:.85rem; display:block; margin-bottom:6px; }
   tr.top td { font-weight:700; }
   td a:hover { text-decoration-color:var(--bar); }
@@ -198,7 +199,7 @@ const MEJORES = ['2019-07-24', '2019-11-23', '2017-06-11'];
 for (const c of MEJORES.map((f) => conciertos.find((x) => x.fecha === f)).filter(Boolean)) {
   const d = document.createElement('div'); d.className = 'best-item'; d.tabIndex = 0;
   if (PORTADAS[c.fecha]) { const im = document.createElement('img'); im.src = PORTADAS[c.fecha]; im.alt = ''; d.append(im); }
-  const b = document.createElement('b'); b.textContent = c.lugar.replace(' ★', ''); const s = document.createElement('span'); s.textContent = `${c.fecha} · ${c.pistas} temas · ${c.minutos} min`; d.append(b, s);
+  const b = document.createElement('b'); const lug = c.lugar.replace(' ★', ''), mt = lug.match(/^(.*?) (\(.*\))$/); b.textContent = mt ? mt[1] : lug; if (mt) { const de = document.createElement('i'); de.textContent = mt[2]; b.append(de); } const s = document.createElement('span'); s.textContent = `${c.fecha} · ${c.pistas} temas · ${c.minutos} min`; d.append(b, s);
   const bd = (txt, href, tit) => { const l = document.createElement('a'); l.className = 'bd'; l.href = href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = txt; l.title = tit; l.onclick = (e) => e.stopPropagation(); d.append(l); };
   if (YT[c.fecha]) bd('Audio', 'https://www.youtube.com/watch?v=' + YT[c.fecha].id, 'Escuchar en YouTube');
   if (VID[c.fecha]) bd('Vídeo', VID[c.fecha], 'Ver en YouTube');
