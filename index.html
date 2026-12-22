@@ -66,13 +66,7 @@
 <body>
 <div class="wrap">
   <h1>The Gordini en directo, 2017-2022</h1>
-  <p class="lead">Entre 2017 y 2022 quedaron grabados <b id="f-conc"></b> conciertos, <b id="f-horas"></b> horas de directo.</p>
-  <div class="tiles">
-    <div class="card"><p class="tl">Conciertos grabados</p><p class="tn" id="k-conc"></p></div>
-    <div class="card"><p class="tl">Horas de directo</p><p class="tn" id="k-horas"></p></div>
-    <div class="card"><p class="tl">Temas distintos</p><p class="tn" id="k-temas"></p></div>
-    <div class="card"><p class="tl">Pistas</p><p class="tn" id="k-pistas"></p></div>
-  </div>
+  <p class="lead">Entre 2017 y 2022 quedaron grabados <b id="f-conc"></b> conciertos: <b id="f-horas"></b> horas de directo, <b id="f-pistas"></b> pistas y <b id="f-temas"></b> temas distintos.</p>
   <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las tres grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
   <div class="card"><h2>Todos los conciertos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
     <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th><th>En YouTube</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
@@ -119,7 +113,7 @@ const set = (id, v) => { const e = document.getElementById(id); if (e) e.textCon
 const ensayos = [...new Map(PISTAS.filter((p) => p.tipo === 'Ensayo').map((p) => [p.fecha, p])).values()];
 const ensTxt = ensayos.length === 1 ? 'un ensayo' : ensayos.length + ' ensayos';
 set('f-ens', ensTxt); set('k-ens', '+ ' + ensTxt);
-set('f-conc', conciertos.length); set('f-horas', horas);
+set('f-conc', conciertos.length); set('f-pistas', fmt(pistas)); set('f-temas', masTocados.length); set('f-horas', horas);
 set('k-conc', conciertos.length); set('k-horas', horas); set('k-temas', masTocados.length); set('k-pistas', fmt(pistas));
 
 function tooltip(box) {
