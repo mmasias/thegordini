@@ -74,8 +74,8 @@
     <div class="rep-head"><img id="portada" class="portada" alt="" hidden><div class="rep-side"><select id="sel" aria-label="Concierto"></select><a id="yt" class="yt" target="_blank" rel="noopener" hidden>Escuchar en YouTube</a><a id="ytv" class="yt" target="_blank" rel="noopener" hidden>Ver en YouTube</a></div></div>
     <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div></div>
   <div class="grid" style="margin-top:12px">
-    <div class="card"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
-    <div class="card"><h2>Los 20 temas más tocados</h2><p class="sub">En cuántos conciertos suena cada tema. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
+    <div class="card" style="grid-column:1 / -1"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
+    <div class="card" style="grid-column:1 / -1"><h2>Todos los temas</h2><p class="sub">En cuántos conciertos suena cada tema, de más a menos tocado. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
   </div>
   <p class="foot">Solo aparecen los conciertos con grabación. Las cifras, los gráficos y los temas más tocados cuentan solo los conciertos. Datos de las grabaciones del NAS, diciembre de 2026.</p>
 </div>
@@ -143,7 +143,7 @@ function dibujaAnio() {
 
 function dibujaTop() {
   const box = document.getElementById('c-top'); box.replaceChildren();
-  const rows = masTocados.slice(0, 20), W = box.clientWidth || 400, bar = 22, H = rows.length * bar + 8, max = rows[0].n;
+  const rows = masTocados, W = box.clientWidth || 400, bar = 19, H = rows.length * bar + 8, max = rows[0].n;
   const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Temas más tocados: ' + rows.map((r) => `${r.tema}, ${r.n}`).join('; ')});
   box.append(svg);
   let lw = 0; const probes = rows.map((r) => { const t = el('text', {}, r.tema); svg.append(t); return t; });
