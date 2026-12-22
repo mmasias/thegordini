@@ -40,6 +40,8 @@
   select { font:inherit; color:var(--fg); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 8px; margin-bottom:12px; max-width:100%; }
   .rep-head { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; margin-bottom:12px; }
   .rep-head select { margin-bottom:0; }
+  html { scroll-behavior:smooth; }
+  .volver { display:inline-block; color:var(--bar); border:1px solid var(--bar); text-decoration:none; border-radius:6px; padding:7px 13px; font-weight:600; }
   .rep-side { display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
   .yt { display:inline-block; background:var(--bar); color:#fff; text-decoration:none; border-radius:6px; padding:8px 14px; font-weight:600; }
   .yt[hidden] { display:none; }
@@ -68,11 +70,11 @@
   <h1>The Gordini en directo, 2017-2022</h1>
   <p class="lead">Entre 2017 y 2022 quedaron grabados <b id="f-conc"></b> conciertos: <b id="f-horas"></b> horas de directo, <b id="f-pistas"></b> pistas y <b id="f-temas"></b> temas distintos.</p>
   <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las tres grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
-  <div class="card"><h2>Todos los conciertos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
+  <div class="card" id="lista"><h2>Todos los conciertos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
     <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th><th>En YouTube</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
   <div class="card" id="repertorio" style="margin-top:12px"><h2>Repertorio</h2>
-    <div class="rep-head"><img id="portada" class="portada" alt="" hidden><div class="rep-side"><select id="sel" aria-label="Concierto"></select><a id="yt" class="yt" target="_blank" rel="noopener" hidden>Escuchar en YouTube</a><a id="ytv" class="yt" target="_blank" rel="noopener" hidden>Ver en YouTube</a></div></div>
-    <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div></div>
+    <div class="rep-head"><img id="portada" class="portada" alt="" hidden><div class="rep-side"><select id="sel" aria-label="Concierto"></select><a id="yt" class="yt" target="_blank" rel="noopener" hidden>Escuchar en YouTube</a><a id="ytv" class="yt" target="_blank" rel="noopener" hidden>Ver en YouTube</a><a href="#lista" class="volver">&uarr; Volver a la lista</a></div></div>
+    <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div><p style="margin:14px 0 0"><a href="#lista" class="volver">&uarr; Volver a la lista</a></p></div>
   <div class="grid" style="margin-top:12px">
     <div class="card" style="grid-column:1 / -1"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
     <div class="card" style="grid-column:1 / -1"><h2>Todos los temas</h2><p class="sub">En cuántos conciertos suena cada tema, de más a menos tocado. Los encadenados cuentan para cada canción, salvo el Queen medley y el bloque Cadillac solitario & So lonely (a veces con With or without you), que cuentan como un tema.</p><div class="chart" id="c-top"></div></div>
