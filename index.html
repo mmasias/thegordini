@@ -48,7 +48,8 @@
   .bd { display:inline-block; font-size:.75rem; font-weight:600; border:1px solid var(--bar); color:var(--bar); border-radius:999px; padding:1px 8px; margin-right:4px; text-decoration:none; }
   .bd:hover { background:var(--bar); color:#fff; }
   .best { margin-bottom:12px; border-color:var(--bar); }
-  .best-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .best-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:14px; }
+  .best-grid .best-item { flex:0 1 240px; }
   .best-item { cursor:pointer; border-radius:8px; padding:8px; }
   .best-item:hover, .best-item:focus-visible { background:var(--hover); outline:none; }
   .best-item img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; display:block; margin-bottom:8px; }
