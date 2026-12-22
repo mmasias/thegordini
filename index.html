@@ -44,6 +44,14 @@
   td a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
   .bd { display:inline-block; font-size:.75rem; font-weight:600; border:1px solid var(--bar); color:var(--bar); border-radius:999px; padding:1px 8px; margin-right:4px; text-decoration:none; }
   .bd:hover { background:var(--bar); color:#fff; }
+  .best { margin-bottom:12px; border-color:var(--bar); }
+  .best-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .best-item { cursor:pointer; border-radius:8px; padding:8px; }
+  .best-item:hover, .best-item:focus-visible { background:var(--hover); outline:none; }
+  .best-item img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; display:block; margin-bottom:8px; }
+  .best-item b { display:block; font-size:1.02rem; }
+  .best-item span { color:var(--muted); font-size:.85rem; display:block; margin-bottom:6px; }
+  tr.top td { font-weight:700; }
   td a:hover { text-decoration-color:var(--bar); }
   .portada { width:220px; height:220px; object-fit:cover; border-radius:8px; border:1px solid var(--line); display:block; }
   .portada[hidden] { display:none; }
@@ -60,6 +68,7 @@
     <div class="card"><p class="tl">Temas distintos</p><p class="tn" id="k-temas"></p></div>
     <div class="card"><p class="tl">Pistas troceadas</p><p class="tn" id="k-pistas"></p></div>
   </div>
+  <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las cuatro grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
   <div class="grid">
     <div class="card"><h2>Conciertos por año</h2><p class="sub">Entre paréntesis, horas grabadas.</p><div class="chart" id="c-anio"></div></div>
     <div class="card"><h2>Los 20 temas más tocados</h2><p class="sub">En cuántos conciertos suena cada tema. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
@@ -170,6 +179,7 @@ const filas = new Map();
 for (const p of PISTAS) { if (!filas.has(p.fecha)) filas.set(p.fecha, {fecha: p.fecha, lugar: p.lugar + (p.tipo === 'Ensayo' && !/ensayo/i.test(p.lugar) ? ' (ensayo)' : ''), pistas: 0, seg: 0}); const c = filas.get(p.fecha); c.pistas++; c.seg += p.segundos; }
 for (const c of [...filas.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1).map((c) => ({...c, minutos: Math.round(c.seg / 60)}))) {
   const tr = tb.insertRow(); tr.className = 'c'; tr.tabIndex = 0; tr.dataset.f = c.fecha;
+  if (c.lugar.includes('★')) tr.classList.add('top');
   tr.insertCell().textContent = c.fecha; tr.insertCell().textContent = c.lugar;
   const p = tr.insertCell(); p.className = 'n'; p.textContent = c.pistas; const m = tr.insertCell(); m.className = 'n'; m.textContent = c.minutos;
   const y = tr.insertCell(); const bd = (txt, href, tit) => { const l = document.createElement('a'); l.className = 'bd'; l.href = href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = txt; l.title = tit; l.onclick = (e) => e.stopPropagation(); y.append(l); };
@@ -179,6 +189,18 @@ for (const c of [...filas.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1).m
   tr.onclick = pick; tr.onkeydown = (e) => { if (e.key === 'Enter') pick(); };
 }
 sel.onchange = () => muestra(sel.value);
+const best = document.getElementById('best');
+for (const c of conciertos.filter((x) => x.lugar.includes('★'))) {
+  const d = document.createElement('div'); d.className = 'best-item'; d.tabIndex = 0;
+  if (PORTADAS[c.fecha]) { const im = document.createElement('img'); im.src = PORTADAS[c.fecha]; im.alt = ''; d.append(im); }
+  const b = document.createElement('b'); b.textContent = c.lugar.replace(' ★', ''); const s = document.createElement('span'); s.textContent = `${c.fecha} · ${c.pistas} temas · ${c.minutos} min`; d.append(b, s);
+  const bd = (txt, href, tit) => { const l = document.createElement('a'); l.className = 'bd'; l.href = href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = txt; l.title = tit; l.onclick = (e) => e.stopPropagation(); d.append(l); };
+  if (YT[c.fecha]) bd('Audio', 'https://www.youtube.com/watch?v=' + YT[c.fecha].id, 'Escuchar en YouTube');
+  if (VID[c.fecha]) bd('Vídeo', VID[c.fecha], 'Ver en YouTube');
+  const pick = () => { muestra(c.fecha); document.getElementById('repertorio').scrollIntoView({behavior: 'smooth'}); };
+  d.onclick = pick; d.onkeydown = (e) => { if (e.key === 'Enter') pick(); };
+  best.append(d);
+}
 muestra(todas[0].fecha);
 const dibuja = () => { dibujaAnio(); dibujaTop(); };
 dibuja(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(dibuja, 150); });
