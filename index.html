@@ -71,7 +71,7 @@
     <div class="card"><p class="tl">Temas distintos</p><p class="tn" id="k-temas"></p></div>
     <div class="card"><p class="tl">Pistas</p><p class="tn" id="k-pistas"></p></div>
   </div>
-  <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las cuatro grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
+  <div class="card best"><h2>Los que mejor suenan ★</h2><p class="sub">Las tres grabaciones con mejor sonido. Pulsa una para ver su repertorio.</p><div class="best-grid" id="best"></div></div>
   <div class="card"><h2>Todos los conciertos y ensayos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
     <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th><th>En YouTube</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
   <div class="card" id="repertorio" style="margin-top:12px"><h2>Repertorio</h2>
@@ -193,7 +193,8 @@ for (const c of [...filas.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1).m
 }
 sel.onchange = () => muestra(sel.value);
 const best = document.getElementById('best');
-for (const c of conciertos.filter((x) => x.lugar.includes('★'))) {
+const MEJORES = ['2019-07-24', '2019-11-23', '2017-06-11'];
+for (const c of MEJORES.map((f) => conciertos.find((x) => x.fecha === f)).filter(Boolean)) {
   const d = document.createElement('div'); d.className = 'best-item'; d.tabIndex = 0;
   if (PORTADAS[c.fecha]) { const im = document.createElement('img'); im.src = PORTADAS[c.fecha]; im.alt = ''; d.append(im); }
   const b = document.createElement('b'); b.textContent = c.lugar.replace(' ★', ''); const s = document.createElement('span'); s.textContent = `${c.fecha} · ${c.pistas} temas · ${c.minutos} min`; d.append(b, s);
