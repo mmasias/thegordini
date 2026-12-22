@@ -42,6 +42,8 @@
   .yt[hidden] { display:none; }
   .yt:hover { filter:brightness(1.1); }
   td a { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
+  .bd { display:inline-block; font-size:.75rem; font-weight:600; border:1px solid var(--bar); color:var(--bar); border-radius:999px; padding:1px 8px; margin-right:4px; text-decoration:none; }
+  .bd:hover { background:var(--bar); color:#fff; }
   td a:hover { text-decoration-color:var(--bar); }
   .portada { width:220px; height:220px; object-fit:cover; border-radius:8px; border:1px solid var(--line); display:block; }
   .portada[hidden] { display:none; }
@@ -63,7 +65,7 @@
     <div class="card"><h2>Los 20 temas más tocados</h2><p class="sub">En cuántos conciertos suena cada tema. Los encadenados cuentan para cada canción; el Queen medley, como un tema.</p><div class="chart" id="c-top"></div></div>
   </div>
   <div class="card"><h2>Todos los conciertos y ensayos</h2><p class="sub">Pulsa uno para ver su repertorio abajo.</p>
-    <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
+    <div class="tw"><table><thead><tr><th>Fecha</th><th>Lugar</th><th class="n">Pistas</th><th class="n">Minutos</th><th>En YouTube</th></tr></thead><tbody id="t-conc"></tbody></table></div></div>
   <div class="card" id="repertorio" style="margin-top:12px"><h2>Repertorio</h2>
     <div class="rep-head"><img id="portada" class="portada" alt="" hidden><div class="rep-side"><select id="sel" aria-label="Concierto"></select><a id="yt" class="yt" target="_blank" rel="noopener" hidden>Escuchar en YouTube</a><a id="ytv" class="yt" target="_blank" rel="noopener" hidden>Ver en YouTube</a></div></div>
     <div class="tw"><table><thead><tr><th class="n">Pista</th><th>Título</th><th class="n">Duración</th></tr></thead><tbody id="t-rep"></tbody></table></div></div>
@@ -170,6 +172,9 @@ for (const c of [...filas.values()].sort((a, b) => a.fecha < b.fecha ? -1 : 1).m
   const tr = tb.insertRow(); tr.className = 'c'; tr.tabIndex = 0; tr.dataset.f = c.fecha;
   tr.insertCell().textContent = c.fecha; tr.insertCell().textContent = c.lugar;
   const p = tr.insertCell(); p.className = 'n'; p.textContent = c.pistas; const m = tr.insertCell(); m.className = 'n'; m.textContent = c.minutos;
+  const y = tr.insertCell(); const bd = (txt, href, tit) => { const l = document.createElement('a'); l.className = 'bd'; l.href = href; l.target = '_blank'; l.rel = 'noopener'; l.textContent = txt; l.title = tit; l.onclick = (e) => e.stopPropagation(); y.append(l); };
+  if (YT[c.fecha]) bd('Audio', 'https://www.youtube.com/watch?v=' + YT[c.fecha].id, 'Escuchar en YouTube');
+  if (VID[c.fecha]) bd('Vídeo', VID[c.fecha], 'Ver en YouTube');
   const pick = () => { muestra(c.fecha); document.getElementById('repertorio').scrollIntoView({behavior: 'smooth'}); };
   tr.onclick = pick; tr.onkeydown = (e) => { if (e.key === 'Enter') pick(); };
 }
