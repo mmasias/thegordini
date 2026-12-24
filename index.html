@@ -212,7 +212,7 @@ for (const c of MEJORES.map((f) => conciertos.find((x) => x.fecha === f)).filter
   d.onclick = pick; d.onkeydown = (e) => { if (e.key === 'Enter') pick(); };
   best.append(d);
 }
-muestra(todas[0].fecha);
+muestra(conciertos.some((x) => x.fecha === MEJORES[0]) ? MEJORES[0] : todas[0].fecha);
 const dibuja = () => { dibujaAnio(); dibujaTop(); };
 dibuja(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(dibuja, 150); });
 </script>
